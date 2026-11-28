@@ -1,0 +1,9 @@
+# Exclude source journal PDF to avoid publishing copyrighted article publicly
+*.pdf
+
+# Exclude standalone Google Sites embed bundle (index.html + assets are served directly on GitHub Pages)
+google-sites-embed.html
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who is different? — CLIL 雙語元素卡牌（個人遊玩版）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0">
+      <span class="brand-badge">CLIL</span>
+      <div>
+        <h1>Who is different?</h1>
+        <p class="brand-sub">雙語科學元素卡牌・個人自主學習版</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主導覽">
+      <button class="nav-btn active" data-view="home">🏠 首頁設定</button>
+      <button class="nav-btn" data-view="warmup">📚 元素圖鑑與暖身</button>
+      <button class="nav-btn" data-view="game" id="navGameBtn">🎮 遊戲牌桌</button>
+    </nav>
+
+    <div class="global-controls">
+      <label class="ctrl-pill" title="調整中英文鷹架顯示程度">
+        <span>鷹架：</span>
+        <select id="scaffoldLevelSelect" aria-label="語言鷹架等級">
+          <option value="bilingual">完整雙語</option>
+          <option value="guided" selected>關鍵字提示</option>
+          <option value="immersion">全英文挑戰</option>
+        </select>
+      </label>
+
+      <label class="ctrl-pill" title="調整英語朗讀語速">
+        <span>🔊</span>
+        <select id="ttsRateSelect" aria-label="英語朗讀語速">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="0.95" selected>1.0x 標準</option>
+          <option value="0">🔇 靜音</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: HOME / SETUP ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="pill-tag">改編自《臺灣化學教育》CLIL 雙語科學桌遊</span>
+          <h2>一個人也能玩的元素臥底推理！</h2>
+          <p>
+            與 4 位 AI 同學同桌競技：每回合輪流用<strong>指定英文句型</strong>說出 1 項手中元素的真實性質（不得說謊、不可重複），
+            聽懂彼此的英文線索，推理出「誰持有不同的元素卡」！
+          </p>
+          <div class="stats-bar" id="homeStatsBar"></div>
+        </div>
+        <div class="hero-visual" id="heroSampleCard"></div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-card">
+          <h3>1. 選擇遊玩身分模式</h3>
+          <div class="option-cards" id="roleModeOptions">
+            <button type="button" class="option-card selected" data-value="detective">
+              <div class="opt-icon">🕵️</div>
+              <div class="opt-title">平民偵探模式</div>
+              <div class="opt-desc">你與 3 位 AI 拿相同元素，從英文線索中揪出唯一的異類！</div>
+            </button>
+            <button type="button" class="option-card" data-value="imposter">
+              <div class="opt-icon">🎭</div>
+              <div class="opt-title">臥底生存模式</div>
+              <div class="opt-desc">你持有唯一不同元素！嚴守「不得說謊」，巧妙挑選交集性質隱藏自己。</div>
+            </button>
+            <button type="button" class="option-card" data-value="random">
+              <div class="opt-icon">🎲</div>
+              <div class="opt-title">隨機身分模式</div>
+              <div class="opt-desc">還原真實桌遊懸疑感，發牌後靠觀察線索判斷自己是否不同。</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <h3>2. 選擇元素牌庫與規則難度</h3>
+          <div class="option-cards" id="deckTierOptions">
+            <button type="button" class="option-card selected" data-value="basic">
+              <div class="opt-icon">🌱</div>
+              <div class="opt-title">基礎常見組（12 元素）</div>
+              <div class="opt-desc">H, He, C, N, O, Na, Mg, Al, S, Cl, Fe, Cu。性質對比明確，適合初次練習。</div>
+            </button>
+            <button type="button" class="option-card" data-value="advanced">
+              <div class="opt-icon">⚗️</div>
+              <div class="opt-title">進階同族混淆組（24 元素）</div>
+              <div class="opt-desc">涵蓋前 20 號與常見金屬，常出現同族對決（如 Li/Na/K、F/Cl、He/Ne/Ar）！</div>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="specialCardsToggle" />
+              <span>啟用進階「特殊功能卡」（🏹 弓箭卡、👮 警察卡、🛡️ 平衡護盾，第 2 回合起擲骰 ≥ 4 抽卡）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button id="startMatchBtn" class="btn btn-primary btn-lg">🚀 開始單人對戰</button>
+        <button id="goWarmupBtn" class="btn btn-secondary btn-lg">📚 先去元素圖鑑與發音暖身</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: WARM-UP EXPLORER ==================== -->
+    <section id="view-warmup" class="view">
+      <div class="section-header">
+        <div>
+          <h2>📚 課前暖身：元素卡牌圖鑑與詞彙發音</h2>
+          <p>對應 CLIL 教學步驟三：先熟悉 24 種元素的原子結構、理化性質與英文關鍵詞彙，再進入牌桌推理。</p>
+        </div>
+        <div class="filter-pills" id="warmupFilterPills">
+          <button class="pill-btn active" data-filter="all">全部 (24)</button>
+          <button class="pill-btn" data-filter="basic">基礎常見組 (12)</button>
+          <button class="pill-btn" data-filter="advanced">進階元素 (12)</button>
+        </div>
+      </div>
+
+      <div class="vocab-strip">
+        <div class="vocab-title">🔤 常用科學英文詞彙（點擊聽發音）：</div>
+        <div class="vocab-chips" id="vocabChips"></div>
+      </div>
+
+      <div class="warmup-layout">
+        <div class="element-mini-grid" id="elementMiniGrid"></div>
+        <div class="element-detail-panel" id="elementDetailPanel"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GAME TABLE ==================== -->
+    <section id="view-game" class="view">
+      <div id="gameEmptyState" class="empty-state">
+        <p>尚未開始對戰，請先回首頁選擇模式並發牌！</p>
+        <button class="btn btn-primary" id="emptyGoHomeBtn">前往設定開局</button>
+      </div>
+
+      <div id="gameBoard" class="game-board hidden">
+        <!-- HUD -->
+        <div class="game-hud">
+          <div class="hud-left">
+            <span class="badge badge-round" id="hudRound">第 1 回合</span>
+            <span class="badge badge-phase" id="hudPhase">發言階段</span>
+            <span class="badge badge-tier" id="hudTier">基礎常見組</span>
+          </div>
+          <div class="hud-center" id="hudOrderText"></div>
+          <div class="hud-right">
+            <span class="score-pill">🏆 推理分：<strong id="hudScore">0</strong></span>
+            <span class="score-pill score-lang">🗣️ 語言分：<strong id="hudLangScore">0</strong></span>
+            <button class="btn btn-sm btn-ghost" id="restartGameBtn">🔄 重開新局</button>
+          </div>
+        </div>
+
+        <!-- AI Classmates Row -->
+        <div class="ai-row" id="aiPlayersRow"></div>
+
+        <!-- Main Workspace: Player Card (Left) + Clues & Actions (Right) -->
+        <div class="table-main">
+          <aside class="player-column">
+            <div class="panel-title-row">
+              <h3>🃏 你的元素卡</h3>
+              <span class="role-hint-pill" id="playerRoleHint"></span>
+            </div>
+            <div id="humanElementCard"></div>
+
+            <!-- Special Cards Hand -->
+            <div id="specialCardsPanel" class="special-cards-panel hidden">
+              <div class="panel-title-row">
+                <h4>✨ 特殊功能卡</h4>
+                <span class="muted-sm">每回合可使用</span>
+              </div>
+              <div id="specialCardsList" class="special-cards-list"></div>
+            </div>
+          </aside>
+
+          <div class="interaction-column">
+            <!-- Clue Log -->
+            <div class="clue-log-card">
+              <div class="panel-title-row">
+                <h3>💬 本局線索紀錄板（不重複原則）</h3>
+                <span class="muted-sm">點擊 🔊 重聽 AI 英語發音</span>
+              </div>
+              <div id="clueLogList" class="clue-log-list"></div>
+            </div>
+
+            <!-- Dynamic Action Area -->
+            <div id="actionPanel" class="action-panel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast / Teacher Feedback Banner -->
+  <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (classic script tags so double-clicking index.html works offline with zero CORS issues) -->
+  <script src="data/elements.js"></script>
+  <script src="data/scaffolds.js"></script>
+  <script src="js/atomSvg.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/gameEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
