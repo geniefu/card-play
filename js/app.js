@@ -155,6 +155,10 @@
     });
 
     if (viewName === "home") renderHome();
+    if (viewName === "rules") {
+      const backBtn = document.getElementById("rulesBackToGameBtn");
+      if (backBtn) backBtn.classList.toggle("hidden", !uiState.match);
+    }
     if (viewName === "warmup") renderWarmup();
     if (viewName === "game") renderGame();
   }
@@ -855,7 +859,13 @@
     });
 
     document.getElementById("startMatchBtn").addEventListener("click", startNewMatch);
+    document.getElementById("goRulesBtn").addEventListener("click", function () { switchView("rules"); });
     document.getElementById("goWarmupBtn").addEventListener("click", function () { switchView("warmup"); });
+    document.getElementById("rulesBackToGameBtn").addEventListener("click", function () { switchView("game"); });
+    document.getElementById("rulesStartBtn").addEventListener("click", startNewMatch);
+    document.getElementById("rulesBottomStartBtn").addEventListener("click", startNewMatch);
+    document.getElementById("rulesGoWarmupBtn").addEventListener("click", function () { switchView("warmup"); });
+    document.getElementById("hudRulesBtn").addEventListener("click", function () { switchView("rules"); });
     document.getElementById("emptyGoHomeBtn").addEventListener("click", function () { switchView("home"); });
     document.getElementById("restartGameBtn").addEventListener("click", startNewMatch);
 

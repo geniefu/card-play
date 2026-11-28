@@ -18,6 +18,7 @@
 
     <nav class="nav-tabs" aria-label="主導覽">
       <button class="nav-btn active" data-view="home">🏠 首頁設定</button>
+      <button class="nav-btn" data-view="rules">📖 遊戲規則</button>
       <button class="nav-btn" data-view="warmup">📚 元素圖鑑與暖身</button>
       <button class="nav-btn" data-view="game" id="navGameBtn">🎮 遊戲牌桌</button>
     </nav>
@@ -107,7 +108,110 @@
 
       <div class="home-actions">
         <button id="startMatchBtn" class="btn btn-primary btn-lg">🚀 開始單人對戰</button>
-        <button id="goWarmupBtn" class="btn btn-secondary btn-lg">📚 先去元素圖鑑與發音暖身</button>
+        <button id="goRulesBtn" class="btn btn-secondary btn-lg">📖 新手必看：遊戲規則</button>
+        <button id="goWarmupBtn" class="btn btn-secondary btn-lg">📚 元素圖鑑與發音暖身</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1.5: GAME RULES ==================== -->
+    <section id="view-rules" class="view">
+      <div class="section-header">
+        <div>
+          <h2>📖 新手入門：Who is different? 遊戲規則</h2>
+          <p>改編自《臺灣化學教育》CLIL 雙語元素卡牌桌遊，30 秒學會怎麼玩！</p>
+        </div>
+        <div class="action-btn-row">
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="rulesBackToGameBtn">🎮 返回進行中的牌桌</button>
+          <button type="button" class="btn btn-primary btn-sm" id="rulesStartBtn">🚀 立刻開局試玩</button>
+        </div>
+      </div>
+
+      <div class="rules-hero">
+        <div class="rules-hero-badge">🎯 核心目標</div>
+        <p>
+          牌桌上有 <strong>5 位玩家（你 + 4 位 AI 同學）</strong>與 <strong>1 位 AI 主審</strong>。
+          每局會發出 <strong>4 張相同元素卡</strong>與 <strong>1 張不同元素卡</strong>。
+          大家輪流用<strong>英文說出自己手中元素的 1 項真實性質</strong>，再一起推理投票，找出「<strong>誰拿了不同的元素卡</strong>」！
+        </p>
+      </div>
+
+      <h3 class="rules-subhead">🪜 四步驟快速上手</h3>
+      <div class="rules-steps-grid">
+        <div class="rule-step-card">
+          <div class="rule-step-num">STEP 1</div>
+          <h4>發牌與擲骰決定順序</h4>
+          <p>每人拿到 1 張元素卡（卡上有質子、電子、中子、質量數與物理／化學性質）。系統為 5 人擲骰，<strong>點數最高者先發言</strong>，再依順時針輪流。</p>
+        </div>
+        <div class="rule-step-card">
+          <div class="rule-step-num">STEP 2</div>
+          <h4>輪流說出 1 項英文線索</h4>
+          <p>輪到你時，用畫面的<strong>英文句型拼裝器</strong>組出句子。務必遵守兩大鐵則：</p>
+          <ul class="rule-bullets">
+            <li><strong>絕不能說謊</strong>（必須符合你的元素卡）</li>
+            <li><strong>不能重複</strong>本局別人已說過的性質</li>
+          </ul>
+        </div>
+        <div class="rule-step-card">
+          <div class="rule-step-num">STEP 3</div>
+          <h4>聽線索、作筆記並投票</h4>
+          <p>仔細聽／讀 4 位 AI 的英文線索（點 🔊 可重聽、右上角可切換中英鷹架）。可在每位 AI 卡片下方標記「✅ 感覺相同」或「⚠️ 可疑臥底」，全員說完後投票指認！</p>
+        </div>
+        <div class="rule-step-card">
+          <div class="rule-step-num">STEP 4</div>
+          <h4>主審判定與計分</h4>
+          <ul class="rule-bullets">
+            <li><strong>找出不同元素者</strong>：本局結束！投對 <strong>+1 分</strong>、投錯 <strong>−1 分</strong>。</li>
+            <li><strong>誤指平民</strong>：投錯 <strong>−1 分</strong>，被誤指者<strong>蓋牌淘汰（不公開底牌）</strong>；不同元素者躲過一回合 <strong>+1 存活分</strong>，進入下一輪！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rules-two-col">
+        <div class="rules-panel">
+          <h3>🕵️ 兩種身分的獲勝秘訣</h3>
+          <div class="tip-block tip-detective">
+            <strong>平民偵探模式（你拿多數元素）</strong>
+            <p>把 AI 說的英文線索拿來對照你手上的元素卡！只要某位 AI 說出的條件與你的元素<strong>互相矛盾</strong>（例如你是固體金屬，他說自己是氣體或質子數小於 10），他極可能就是異類！</p>
+          </div>
+          <div class="tip-block tip-imposter">
+            <strong>臥底生存模式（你拿唯一不同元素）</strong>
+            <p>雖然你是臥底，但依然<strong>不能說謊</strong>！秘訣是刻意挑選「<strong>可能與多數元素重疊</strong>」的真實敘述（例如都為無色氣體、或質子數都小於 20），避免太早暴露自己，撐到場上只剩 2 人就獲勝！</p>
+          </div>
+        </div>
+
+        <div class="rules-panel">
+          <h3>🗣️ CLIL 雙語鷹架與語言加分</h3>
+          <ul class="rule-list-clean">
+            <li><strong>三階段語言鷹架</strong>：右上角可隨時切換「<strong>完整雙語</strong>」、「<strong>關鍵字提示</strong>」或「<strong>全英文挑戰</strong>」，英文不熟也不怕卡關！</li>
+            <li><strong>進階句型（+1 語言分）</strong>：使用 ⭐ 標記的粒子數比較（如 <code>The number of protons is more than ...</code>）或完整理化性質句型（<code>One physical/chemical property of the element is that ...</code>）可獲加分。</li>
+            <li><strong>🎤 麥克風跟讀練習（+1 語言分）</strong>：組好句子後可選擇大聲唸出來練習發音，辨識通過再加分（不方便開麥克風也可略過）。</li>
+            <li><strong>📝 局末對照與反思（最高 +3 分）</strong>：每局結束會顯示「雙元素性質對照表」與 3 題反思檢核，幫助你自然記住化學概念！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rules-panel" style="margin-top: 16px;">
+        <h3>✨ 進階規則：特殊功能卡（基礎組預設關閉、進階組預設開啟）</h3>
+        <p class="muted-sm" style="margin-top:0;">開局持有 1 張特殊卡；第 2 回合起進入新回合會自動擲骰，<strong>擲出 4 點以上</strong>可再抽 1 張（手牌上限 2 張）。特殊卡使用後即失效：</p>
+        <div class="rules-special-grid">
+          <div class="rule-sp-item">
+            <strong>🏹 Bow and arrow（弓箭卡）</strong>
+            <p>指定一位 AI 玩家，強制偵查並揭露他元素卡上的 1 項額外真實線索。</p>
+          </div>
+          <div class="rule-sp-item">
+            <strong>👮 Police（警察卡）</strong>
+            <p>指定一位 AI 玩家本回合跳過發言（當臥底時可封鎖對手線索，當平民時可干擾觀察）。</p>
+          </div>
+          <div class="rule-sp-item">
+            <strong>🛡️ Balance Shield（平衡護盾）</strong>
+            <p>啟動後，本回合若獲得最高票可免疫一次淘汰（為維持遊戲平衡，每人最多持有 1 張）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-actions" style="margin-top: 22px;">
+        <button type="button" class="btn btn-primary btn-lg" id="rulesBottomStartBtn">🚀 看懂了！開始單人對戰</button>
+        <button type="button" class="btn btn-secondary btn-lg" id="rulesGoWarmupBtn">📚 先去元素圖鑑認識 24 種元素</button>
       </div>
     </section>
 
@@ -155,6 +259,7 @@
           <div class="hud-right">
             <span class="score-pill">🏆 推理分：<strong id="hudScore">0</strong></span>
             <span class="score-pill score-lang">🗣️ 語言分：<strong id="hudLangScore">0</strong></span>
+            <button class="btn btn-sm btn-ghost" id="hudRulesBtn" title="查看遊戲規則（不會中斷本局）">📖 規則</button>
             <button class="btn btn-sm btn-ghost" id="restartGameBtn">🔄 重開新局</button>
           </div>
         </div>

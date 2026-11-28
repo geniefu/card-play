@@ -1232,22 +1232,186 @@ body {
   z-index: 100;
 }
 
+/* Game Rules View */
+.rules-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.rules-hero-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.rules-hero p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #1e293b;
+}
+
+.rules-subhead {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+}
+
+.rules-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rule-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.rule-step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.rule-step-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+}
+
+.rule-step-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.rule-bullets {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.rule-bullets li {
+  margin-bottom: 4px;
+}
+
+.rules-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rules-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.rules-panel h3 {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+}
+
+.tip-block {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+.tip-block:last-child {
+  margin-bottom: 0;
+}
+
+.tip-block p {
+  margin: 4px 0 0;
+  color: #334155;
+}
+
+.tip-detective {
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+}
+
+.tip-imposter {
+  background: #fef2f2;
+  border-left: 4px solid var(--danger);
+}
+
+.rule-list-clean {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule-list-clean code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+
+.rules-special-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.rule-sp-item {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.85rem;
+}
+
+.rule-sp-item p {
+  margin: 6px 0 0;
+  color: #78350f;
+}
+
 /* Responsive (Tablet & Mobile) */
 @media (max-width: 980px) {
   .hero-card,
   .setup-grid,
   .warmup-layout,
-  .table-main {
+  .table-main,
+  .rules-two-col,
+  .rules-special-grid {
     grid-template-columns: 1fr;
   }
 
-  .ai-row {
+  .ai-row,
+  .rules-steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 560px) {
-  .ai-row {
+  .ai-row,
+  .rules-steps-grid {
     grid-template-columns: 1fr;
   }
   .topbar {
