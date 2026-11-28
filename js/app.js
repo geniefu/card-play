@@ -161,6 +161,9 @@
     }
     if (viewName === "warmup") renderWarmup();
     if (viewName === "game") renderGame();
+    if (typeof window !== "undefined" && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // ==================== HOME VIEW ====================
@@ -858,16 +861,20 @@
       uiState.setup.enableSpecialCards = e.target.checked;
     });
 
-    document.getElementById("startMatchBtn").addEventListener("click", startNewMatch);
-    document.getElementById("goRulesBtn").addEventListener("click", function () { switchView("rules"); });
-    document.getElementById("goWarmupBtn").addEventListener("click", function () { switchView("warmup"); });
-    document.getElementById("rulesBackToGameBtn").addEventListener("click", function () { switchView("game"); });
-    document.getElementById("rulesStartBtn").addEventListener("click", startNewMatch);
-    document.getElementById("rulesBottomStartBtn").addEventListener("click", startNewMatch);
-    document.getElementById("rulesGoWarmupBtn").addEventListener("click", function () { switchView("warmup"); });
-    document.getElementById("hudRulesBtn").addEventListener("click", function () { switchView("rules"); });
-    document.getElementById("emptyGoHomeBtn").addEventListener("click", function () { switchView("home"); });
-    document.getElementById("restartGameBtn").addEventListener("click", startNewMatch);
+    const bindClick = function (id, fn) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", fn);
+    };
+    bindClick("startMatchBtn", startNewMatch);
+    bindClick("goRulesBtn", function () { switchView("rules"); });
+    bindClick("goWarmupBtn", function () { switchView("warmup"); });
+    bindClick("rulesBackToGameBtn", function () { switchView("game"); });
+    bindClick("rulesStartBtn", startNewMatch);
+    bindClick("rulesBottomStartBtn", startNewMatch);
+    bindClick("rulesGoWarmupBtn", function () { switchView("warmup"); });
+    bindClick("hudRulesBtn", function () { switchView("rules"); });
+    bindClick("emptyGoHomeBtn", function () { switchView("home"); });
+    bindClick("restartGameBtn", startNewMatch);
 
     // Warmup filters
     document.querySelectorAll("#warmupFilterPills .pill-btn").forEach(function (btn) {
